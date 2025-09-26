@@ -1,0 +1,46 @@
+DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>مشروع NFT</title>
+  <script src="https://cdn.jsdelivr.net/npm/web3@latest/dist/web3.min.js"></script>
+  <style>
+    body {}
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+    #walletAddress {
+      margin-top: 20px;
+      font-size: 16px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>أهلاً بك في مشروع NFT</h1>
+  <button onclick="connectWallet()">اتصل بالمحفظة</button>
+  <p id="walletAddress"></p>
+
+  <script>
+    async function connectWallet() {
+      if (window.ethereum) {
+        const web3 = new Web3(window.ethereum);
+        try {
+          await window.ethereum.request({ method: 'eth_requestAccounts' });
+          const accounts = await web3.eth.getAccounts();
+          document.getElementById("walletAddress").innerText = "المحفظة: " + accounts[0];
+        } catch (err) {
+          console.error("خطأ في الاتصال:", err);
+        }
+      } else {
+        alert("يرجى تثبيت MetaMask أو استخدام Trust Wallet");
+      }
+    }
+  </script>
+</body>
+</html>
